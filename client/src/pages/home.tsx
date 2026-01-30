@@ -5,7 +5,8 @@ import { RepaymentTable } from "@/components/repayment-table";
 import { RepaymentChart } from "@/components/repayment-chart";
 import { useCalculateLoan, type CalculationResult } from "@/hooks/use-calculations";
 import { CalculateRequest } from "@shared/schema";
-import { Loader2 } from "lucide-react";
+import { Loader2, LineChart, TableIcon } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Home() {
   const [result, setResult] = useState<CalculationResult | null>(null);
@@ -68,18 +69,30 @@ export default function Home() {
             {result && (
               <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 
-                {/* 1. High Level Metrics */}
                 <ResultsSummary result={result} />
 
-                {/* 2. Visualization & Data */}
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 h-[500px]">
-                  <div className="h-full">
-                    <RepaymentChart data={result.schedule} />
-                  </div>
-                  <div className="h-full">
-                    <RepaymentTable schedule={result.schedule} />
-                  </div>
-                </div>
+                <Tabs defaultValue="chart" className="w-full">
+                  <TabsList className="grid w-full max-w-md grid-cols-2">
+                    <TabsTrigger value="chart" className="flex items-center gap-2" data-testid="tab-chart">
+                      <LineChart className="h-4 w-4" />
+                      Amortization Curve
+                    </TabsTrigger>
+                    <TabsTrigger value="schedule" className="flex items-center gap-2" data-testid="tab-schedule">
+                      <TableIcon className="h-4 w-4" />
+                      Amortization Schedule
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="chart" className="mt-6">
+                    <div className="h-[500px]">
+                      <RepaymentChart data={result.schedule} />
+                    </div>
+                  </TabsContent>
+                  <TabsContent value="schedule" className="mt-6">
+                    <div className="h-[500px]">
+                      <RepaymentTable schedule={result.schedule} />
+                    </div>
+                  </TabsContent>
+                </Tabs>
               </div>
             )}
           </div>
