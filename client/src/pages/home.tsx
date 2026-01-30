@@ -83,22 +83,16 @@ export default function Home() {
 
           <TabsContent value="chart" className="mt-6">
             {result && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <ResultsSummary result={result} />
-                <div className="h-[500px]">
-                  <RepaymentChart data={result.schedule} />
-                </div>
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-300 h-[500px]">
+                <RepaymentChart data={result.schedule} />
               </div>
             )}
           </TabsContent>
 
           <TabsContent value="schedule" className="mt-6">
             {result && (
-              <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <ResultsSummary result={result} />
-                <div className="h-[500px]">
-                  <RepaymentTable schedule={result.schedule} />
-                </div>
+              <div className="animate-in fade-in slide-in-from-bottom-4 duration-300 h-[500px]">
+                <RepaymentTable schedule={result.schedule} />
               </div>
             )}
           </TabsContent>
