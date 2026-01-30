@@ -69,6 +69,12 @@ export default function Home() {
                 </div>
               )}
             </div>
+            
+            {result && !isPending && (
+              <div className="mt-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
+                <ResultsSummary result={result} />
+              </div>
+            )}
           </TabsContent>
 
           <TabsContent value="chart" className="mt-6">
