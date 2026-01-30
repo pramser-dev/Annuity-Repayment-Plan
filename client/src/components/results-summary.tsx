@@ -4,9 +4,10 @@ import { ArrowUpRight, Calendar, PiggyBank, Wallet } from "lucide-react";
 
 interface ResultsSummaryProps {
   result: CalculationResult;
+  layout?: "row" | "grid";
 }
 
-export function ResultsSummary({ result }: ResultsSummaryProps) {
+export function ResultsSummary({ result, layout = "row" }: ResultsSummaryProps) {
   const formatCurrency = (val: number) =>
     new Intl.NumberFormat("en-IE", {
       style: "currency",
@@ -52,8 +53,12 @@ export function ResultsSummary({ result }: ResultsSummaryProps) {
     },
   ];
 
+  const gridClass = layout === "grid" 
+    ? "grid grid-cols-1 sm:grid-cols-2 gap-4" 
+    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4";
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className={gridClass}>
       {cards.map((card) => (
         <Card key={card.title} className="shadow-sm border-border/50 hover:shadow-md transition-shadow duration-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

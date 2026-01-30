@@ -59,22 +59,26 @@ export default function Home() {
           </TabsList>
 
           <TabsContent value="parameters" className="mt-6">
-            <div className="max-w-lg">
-              <CalculatorForm onCalculate={handleCalculate} isPending={isPending} />
-              
-              {isPending && (
-                <div className="mt-6 flex items-center justify-center text-muted-foreground">
-                  <Loader2 className="h-6 w-6 animate-spin mr-2 text-primary" />
-                  <p>Calculating...</p>
-                </div>
-              )}
-            </div>
-            
-            {result && !isPending && (
-              <div className="mt-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
-                <ResultsSummary result={result} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <CalculatorForm onCalculate={handleCalculate} isPending={isPending} />
+                
+                {isPending && (
+                  <div className="mt-6 flex items-center justify-center text-muted-foreground">
+                    <Loader2 className="h-6 w-6 animate-spin mr-2 text-primary" />
+                    <p>Calculating...</p>
+                  </div>
+                )}
               </div>
-            )}
+              
+              <div>
+                {result && !isPending && (
+                  <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+                    <ResultsSummary result={result} layout="grid" />
+                  </div>
+                )}
+              </div>
+            </div>
           </TabsContent>
 
           <TabsContent value="chart" className="mt-6">
